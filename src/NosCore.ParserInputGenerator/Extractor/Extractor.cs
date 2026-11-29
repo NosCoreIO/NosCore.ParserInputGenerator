@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -114,6 +114,7 @@ namespace NosCore.ParserInputGenerator.Extractor
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Extraction failed for {File}", nosFile.FullName);
+                throw;
             }
         }
 
