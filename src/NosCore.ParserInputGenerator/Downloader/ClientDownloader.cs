@@ -58,6 +58,7 @@ namespace NosCore.ParserInputGenerator.Downloader
             {
                 stalled.CancelAfter(StallTimeout);
                 read = await stream.ReadAsync(buffer, stalled.Token);
+                stalled.CancelAfter(Timeout.InfiniteTimeSpan);
                 await fileStream.WriteAsync(buffer.AsMemory(0, read), CancellationToken.None);
             } while (read > 0);
         }
